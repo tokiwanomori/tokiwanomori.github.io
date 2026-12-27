@@ -24,7 +24,11 @@ img{display:block;width:100%;max-width:400px;height:auto}
 <script>
 fetch('live.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
   if(!t.trim())return;
-  document.getElementById('list').textContent=t.trim();
+  const list=document.getElementById('list');
+  t.trim().split(/(https?:\/\/[^\s<>"'（）。、]+)/).forEach((s,i)=>{
+    if(!(i%2)){list.append(s);return;}
+    const a=document.createElement('a');a.href=s;a.textContent='RESERVE';list.append(a);
+  });
   document.getElementById('live').hidden=false;
 }).catch(()=>{});
 </script>
