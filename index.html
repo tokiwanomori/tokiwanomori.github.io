@@ -20,5 +20,13 @@ img{display:block;width:100%;max-width:400px;height:auto}
 <p><a href="https://youtube.com/@tokiwanose">Video</a></p>
 <p><a href="https://tokiwanomori.booth.pm/">Merch</a></p>
 <p><a href="mailto:tokiwanose@gmail.com">Contact</a></p>
+<div id="live" hidden><p>Live<br><span id="list" style="white-space:pre-line"></span></p></div>
+<script>
+fetch('live.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
+  if(!t.trim())return;
+  document.getElementById('list').textContent=t.trim();
+  document.getElementById('live').hidden=false;
+}).catch(()=>{});
+</script>
 </body>
 </html>
