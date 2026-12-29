@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live | Tokiwa no Mori</title>
+<style>
+:root{color-scheme:dark}
+body{margin:8px;background:#000;color:#fff;font:13px/1.6 "Times New Roman",Times,serif;-webkit-text-size-adjust:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:#6c8cff}a:visited{color:#b58cff}
+img{display:block;width:100%;max-width:400px;height:auto}
+</style>
+</head>
+<body>
+<p id="list" style="white-space:pre-line"></p>
+<p><a href="./">Back</a></p>
+<script>
+fetch('live.txt?t='+Date.now()).then(r=>r.ok?r.text():'').then(t=>{
+  if(!t.trim())return;
+  const list=document.getElementById('list');
+  t.trim().split(/(https?:\/\/[^\s<>"'（）。、]+)/).forEach((s,i)=>{
+    if(!(i%2)){list.append(s);return;}
+    const a=document.createElement('a');a.href=s;a.textContent='RESERVE';list.append(a);
+  });
+}).catch(()=>{});
+</script>
+</body>
+</html>
